@@ -1,0 +1,55 @@
+{{ 'loomhaus.css' | asset_url | stylesheet_tag }}
+<div class="lh-announcement">{{ section.settings.announcement | escape }} <span>✦</span> {{ section.settings.offer | escape }}</div>
+<header class="lh-header lh-wrap"><a class="lh-logo" href="{{ routes.root_url }}">{% if section.settings.logo != blank %}{{ section.settings.logo | image_url: width: 300 | image_tag }}{% else %}{{ section.settings.brand | escape }}{% endif %}</a><span class="lh-tagline">{{ section.settings.tagline | escape }}</span><div class="lh-header-actions"><a class="lh-pill lh-light" href="{{ section.settings.link | default: '#loomhaus-grid' }}">{{ section.settings.button | escape }} →</a><button type="button" data-lh-cart-open aria-label="Open cart">🛍 <span data-lh-count>{{ cart.item_count }}</span></button></div></header>
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "text",
+      "id": "announcement",
+      "label": "Announcement",
+      "default": "Free shipping on orders over \u20b9999"
+    },
+    {
+      "type": "text",
+      "id": "offer",
+      "label": "Offer",
+      "default": "Use code LOOM10 for 10% off your first order"
+    },
+    {
+      "type": "text",
+      "id": "brand",
+      "label": "Brand",
+      "default": "Loomhaus"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Tagline",
+      "default": "Clothes made to be worn for years, not seasons."
+    },
+    {
+      "type": "text",
+      "id": "button",
+      "label": "Button",
+      "default": "SHOP THE DROP"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Header"
+    }
+  ]
+}
+{% endschema %}
