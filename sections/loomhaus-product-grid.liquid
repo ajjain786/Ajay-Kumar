@@ -1,0 +1,65 @@
+<section id="loomhaus-grid" class="lh-grid-section lh-wrap"><div class="lh-grid-heading"><div><small>{{ section.settings.eyebrow | escape }}</small><h2>{{ section.settings.heading | escape }}</h2></div><p>{{ section.settings.note | escape }}</p></div><div class="lh-grid">{% for block in section.blocks %}{% assign product = block.settings.product %}<article class="lh-tile" {{ block.shopify_attributes }}>{% if product != blank %}{{ product.featured_image | image_url: width: 850 | image_tag: loading: 'lazy' }}<button class="lh-hotspot" style="--x:{{ block.settings.x }}%;--y:{{ block.settings.y }}%" data-lh-quick="{{ product.handle | escape }}" aria-label="Quick view {{ product.title | escape }}">+</button><span class="lh-tile-label">{{ product.title | escape }} &nbsp; {{ product.price | money }}</span>{% else %}{{ 'product-1' | placeholder_svg_tag }}{% endif %}</article>{% endfor %}</div></section>
+{% schema %}
+{
+  "name": "Product grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "SHOP THE LOOK"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Loomhaus in the wild"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Note",
+      "default": "Tap the + on any look to shop it."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product grid"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Product tile",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "range",
+          "id": "x",
+          "label": "Horizontal position",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "y",
+          "label": "Vertical position",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 40
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

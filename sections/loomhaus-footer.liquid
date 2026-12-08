@@ -1,0 +1,59 @@
+<footer class='lh-footer'>
+  <div class='lh-wrap lh-footer-inner'>
+    <div>
+      <strong class='lh-logo'>{{ section.settings.brand | escape }}</strong>
+      <p>{{ section.settings.tagline | escape }}</p>
+    </div>
+    {% for block in section.blocks %}
+      <nav {{ block.shopify_attributes }}>
+        <h3>{{ block.settings.heading | escape }}</h3>
+        {% for link in block.settings.menu.links -%}
+          <a href='{{ link.url }}'>{{ link.title | escape }}</a>
+        {%- endfor %}
+      </nav>
+    {% endfor %}
+  </div>
+</footer>
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "brand",
+      "label": "Brand",
+      "default": "Loomhaus"
+    },
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Tagline",
+      "default": "Clothes made to be worn for years, not seasons."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Footer"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Menu",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "SHOP"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,117 @@
+<section class='lh-hero lh-wrap'>
+  <div>
+    <span class='lh-badge'>{{ section.settings.badge | escape }}</span>
+    <h1>{{ section.settings.heading | escape | newline_to_br }}</h1>
+    <div class='lh-copy'>{{ section.settings.description }}</div>
+    <a class='lh-pill' href='{{ section.settings.link | default: '#loomhaus-grid' }}'>
+      {{- section.settings.button | escape }}
+      <span>→</span></a
+    >
+    <div class='lh-stats'>
+      {% for block in section.blocks %}
+        <div {{ block.shopify_attributes }}>
+          <strong>{{ block.settings.value | escape }}</strong
+          ><small>{{ block.settings.label | escape }}</small>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class='lh-hero-media'>
+    {% if section.settings.image != blank -%}
+      {{-
+        section.settings.image
+        | image_url: width: 1100
+        | image_tag: loading: 'eager', widths: '400,700,1100'
+      -}}
+    {%- else -%}
+      {{- 'lifestyle-1' | placeholder_svg_tag -}}
+    {%- endif -%}
+    {%- assign product = section.settings.product -%}
+    {%- if product != blank %}
+      <div class='lh-floating'>
+        {{ product.featured_image | image_url: width: 80 | image_tag }}
+        <div>
+          {{ product.title | escape -}}
+          <small>{{ section.settings.card_text | escape }}</small>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Badge",
+      "default": "NEW SEASON \u00b7 AUTUMN / WINTER"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The Winter\nEdit"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Warm layers, honest fabrics and fits that work every day. Discover the pieces our community wears on repeat this season.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button",
+      "label": "Button",
+      "default": "SHOP NOW"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Hero image"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Floating product"
+    },
+    {
+      "type": "text",
+      "id": "card_text",
+      "label": "Floating card text",
+      "default": "Bestseller this week"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Statistic",
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value",
+          "default": "4.8\u2605"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "2,000+ reviews"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
