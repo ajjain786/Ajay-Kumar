@@ -150,7 +150,52 @@
             );
           if (isQuick && /^size$/i.test(name))
             return `<label>${escape(name)}<select data-option="${i}"><option value="">Choose your size</option>${values.map((value) => `<option ${selected[i] === value ? 'selected' : ''} ${available(value) ? '' : 'disabled'}>${escape(value)}</option>`).join('')}</select></label>`;
-          return `<fieldset><legend>${escape(name)}</legend><div class="lh-option-row">${values.map((value) => `<button type="button" data-option="${i}" data-value="${escape(value)}" aria-pressed="${selected[i] === value}" ${available(value) ? '' : 'disabled'}>${/^colou?r$/i.test(name) ? `<span class="lh-swatch" style="background:${value.toLowerCase() === 'black' ? '#222' : '#fff'}"></span>` : ''}${escape(value)}</button>`).join('')}</div></fieldset>`;
+          const isColor = /^colou?r$/i.test(name);
+
+          const optionClass = isColor
+            ? isQuick
+              ? 'lh-quick-color'
+              : 'lh-color-swatch'
+            : 'lh-size-pill';
+
+          return `
+  <fieldset class="${isColor ? 'lh-color-field' : 'lh-size-field'}">
+    <legend>
+      ${isColor ? `COLOR: ${escape(selected[i] || '').toUpperCase()}` : 'SELECT SIZE'}
+    </legend>
+
+    <div class="lh-option-row">
+      ${values
+        .map(
+          (value) => `
+        <button
+          type="button"
+          class="${optionClass}"
+          data-option="${i}"
+          data-value="${escape(value)}"
+          aria-label="${escape(value)}"
+          aria-pressed="${selected[i] === value}"
+          ${available(value) ? '' : 'disabled'}
+        >
+          ${
+            isColor
+              ? `
+            <span
+              class="lh-swatch"
+              style="--swatch-color: ${value.toLowerCase() === 'black' ? '#222222' : '#ffffff'}"
+            ></span>
+          `
+              : ''
+          }
+
+          ${!isColor || isQuick ? escape(value) : ''}
+        </button>
+      `
+        )
+        .join('')}
+    </div>
+  </fieldset>
+`;
         })
         .join('');
       const display =
@@ -249,11 +294,29 @@
       );
     if (e.target.closest('[data-lh-close]')) close(e.target.closest('dialog'));
     const offer = e.target.closest('[data-lh-code]');
-    if (offer) {
+
+    if (offer && !offer.classList.contains('is-copied')) {
       try {
         await navigator.clipboard.writeText(offer.dataset.lhCode);
+
+        const originalContent = offer.innerHTML;
+        const originalLabel = offer.getAttribute('aria-label');
+
+        offer.textContent = 'Copied';
+        offer.classList.add('is-copied');
         offer.setAttribute('aria-label', 'Code copied');
-      } catch (_) {
+
+        setTimeout(() => {
+          offer.innerHTML = originalContent;
+          offer.classList.remove('is-copied');
+
+          if (originalLabel) {
+            offer.setAttribute('aria-label', originalLabel);
+          } else {
+            offer.removeAttribute('aria-label');
+          }
+        }, 2000);
+      } catch (error) {
         window.prompt('Copy offer code', offer.dataset.lhCode);
       }
     }
@@ -292,13 +355,17 @@
     .catch(() => {});
 })();
 
+/**
+ * Update featured product quantity and button states.
+ */
 document.addEventListener('click', (event) => {
   const button = event.target.closest('[data-lh-quantity-minus], [data-lh-quantity-plus]');
 
-  if (!button) return;
+  if (!button || button.disabled) return;
 
-  const quantityWrapper = button.closest('.lh-quantity');
-  const input = quantityWrapper.querySelector('[data-lh-quantity]');
+  const wrapper = button.closest('.lh-quantity');
+  const input = wrapper.querySelector('[data-lh-quantity]');
+  const minus = wrapper.querySelector('[data-lh-quantity-minus]');
 
   let quantity = Number(input.value) || 1;
 
@@ -309,6 +376,8 @@ document.addEventListener('click', (event) => {
   }
 
   input.value = String(quantity).padStart(2, '0');
+
+  minus.disabled = quantity <= 1;
 
   input.dispatchEvent(new Event('change', { bubbles: true }));
 });

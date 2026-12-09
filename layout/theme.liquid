@@ -347,7 +347,9 @@
       }
     </script>
 
+    {{ 'loomhaus.css' | asset_url | stylesheet_tag }}
     {{ 'loomhaus-commerce.css' | asset_url | stylesheet_tag }}
+    {{ 'loomhaus-interactions.css' | asset_url | stylesheet_tag }}
 
     <script
       src='{{ 'loomhaus-commerce.js' | asset_url }}'

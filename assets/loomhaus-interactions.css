@@ -1,0 +1,363 @@
+/* =========================================
+   Loomhaus Interactive States
+========================================= */
+
+:root {
+  --lh-primary: #272822;
+  --lh-hover: #7c806c;
+  --lh-secondary: #e1ded2;
+  --lh-secondary-hover: #d4cfc3;
+  --lh-disabled: #aaa9a6;
+  --lh-surface: #f5f2eb;
+}
+
+/* Primary and secondary buttons */
+
+.lh-pill {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  border-radius: 100px;
+  background: var(--lh-primary);
+  color: #fff !important;
+  transition:
+    background-color 200ms ease,
+    transform 200ms ease;
+}
+
+.lh-pill span {
+  transition: transform 200ms ease;
+}
+
+.lh-pill.lh-light {
+  background: var(--lh-secondary);
+  color: var(--lh-primary) !important;
+}
+
+.lh-pill[aria-disabled='true'],
+.lh-pill[aria-busy='true'],
+.lh-commerce-button:disabled {
+  background: var(--lh-disabled);
+  color: #fff;
+  cursor: not-allowed;
+  transform: none;
+  opacity: 1;
+}
+
+.lh-commerce-button {
+  transition: background-color 200ms ease;
+}
+
+/* =========================================
+   Product variant picker
+========================================= */
+
+[data-lh-picker] fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 20px;
+  min-width: 0;
+}
+
+[data-lh-picker] legend {
+  padding: 0;
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: normal;
+  color: var(--lh-primary);
+  text-transform: uppercase;
+}
+
+[data-lh-picker] .lh-option-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Size pills */
+
+[data-lh-picker] button.lh-size-pill {
+  width: 96px;
+  min-width: 0;
+  height: 46px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 100px;
+  background: var(--lh-secondary);
+  color: var(--lh-primary);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+[data-lh-picker] .lh-size-pill[aria-pressed='true'] {
+  background: var(--lh-primary);
+  color: #fff;
+  border-color: var(--lh-primary);
+}
+
+[data-lh-picker] .lh-size-pill:disabled {
+  background: #efede7;
+  color: #aaa9a6;
+  border-color: transparent;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+/* =========================================
+   Featured product colour swatches
+========================================= */
+
+[data-lh-picker] button.lh-color-swatch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  min-width: 38px;
+  height: 38px;
+  padding: 3px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.lh-color-swatch .lh-swatch {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 1px solid #d4d4d4;
+  border-radius: 50%;
+  background: var(--swatch-color);
+  box-sizing: border-box;
+}
+
+[data-lh-picker] .lh-color-swatch[aria-pressed='true'] {
+  border-color: var(--lh-primary);
+  background: transparent;
+}
+
+[data-lh-picker] .lh-color-swatch:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   Quick view colour buttons
+========================================= */
+
+.lh-quick-grid .lh-option-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+[data-lh-picker] button.lh-quick-color {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid #d4d4d4;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--lh-primary);
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.lh-quick-color .lh-swatch {
+  display: block;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: 1px solid #d4d4d4;
+  border-radius: 50%;
+  background: var(--swatch-color);
+}
+
+[data-lh-picker] .lh-quick-color[aria-pressed='true'] {
+  background: var(--lh-surface);
+  border-color: var(--lh-primary);
+  box-shadow: inset 0 0 0 0.5px var(--lh-primary);
+  color: var(--lh-primary);
+}
+
+[data-lh-picker] .lh-quick-color:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Quick view size dropdown */
+
+.lh-quick-grid [data-lh-picker] select {
+  display: block;
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--lh-primary);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--lh-primary);
+  font-size: 14px;
+}
+
+/* =========================================
+   Product hotspot
+========================================= */
+
+.lh-hotspot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--lh-primary);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 12%);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1;
+  transition: transform 200ms ease;
+}
+
+/* =========================================
+   Quantity disabled state
+========================================= */
+
+.lh-feature .lh-quantity-button:disabled {
+  background: #efede7;
+  color: #aaa9a6;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+/* =========================================
+   Offer copy confirmation
+========================================= */
+
+.lh-offer-copy.is-copied {
+  width: auto;
+  flex-basis: auto;
+  color: #68685e;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* =========================================
+   Desktop-only hover states
+========================================= */
+
+@media (hover: hover) and (pointer: fine) {
+  .lh-pill:not(.lh-light):not([aria-disabled='true']):not([aria-busy='true']):hover {
+    background: var(--lh-hover);
+    transform: translateY(-3px);
+  }
+
+  .lh-pill:not([aria-disabled='true']):not([aria-busy='true']):hover span {
+    transform: translateX(5px);
+  }
+
+  .lh-pill.lh-light:hover {
+    background: var(--lh-secondary-hover);
+    transform: none;
+  }
+
+  .lh-commerce-button:not(:disabled):hover {
+    background: var(--lh-hover);
+  }
+
+  [data-lh-picker] .lh-size-pill:not(:disabled):not([aria-pressed='true']):hover {
+    border-color: var(--lh-primary);
+  }
+
+  [data-lh-picker] .lh-color-swatch:not(:disabled):not([aria-pressed='true']):hover {
+    border-color: #bcbcb5;
+  }
+
+  [data-lh-picker] .lh-quick-color:not(:disabled):hover {
+    border-color: var(--lh-primary);
+  }
+
+  .lh-hotspot:hover {
+    transform: translate(-50%, -50%) scale(1.2);
+  }
+
+  .lh-feature .lh-quantity-button:not(:disabled):hover {
+    background: var(--lh-secondary-hover);
+  }
+}
+
+/* Prevent sticky hover effects on touch devices */
+
+@media (hover: none), (pointer: coarse) {
+  .lh-pill:hover {
+    transform: none;
+  }
+
+  .lh-pill:hover span {
+    transform: none;
+  }
+
+  .lh-hotspot:hover {
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* Keyboard accessibility */
+
+.lh-pill:focus-visible,
+.lh-hotspot:focus-visible,
+[data-lh-picker] button:focus-visible,
+.lh-commerce-button:focus-visible,
+.lh-quantity-button:focus-visible,
+.lh-offer-copy:focus-visible {
+  outline: 2px solid var(--lh-hover);
+  outline-offset: 3px;
+}
+
+/* Mobile sizing */
+
+@media screen and (max-width: 749px) {
+  [data-lh-picker] button.lh-size-pill {
+    width: auto;
+    flex: 1;
+    max-width: 96px;
+    height: 42px;
+  }
+
+  [data-lh-picker] .lh-option-row {
+    gap: 8px;
+  }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .lh-pill,
+  .lh-pill span,
+  .lh-hotspot,
+  .lh-size-pill,
+  .lh-commerce-button {
+    transition: none;
+  }
+}
