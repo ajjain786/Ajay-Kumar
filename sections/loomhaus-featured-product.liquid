@@ -1,0 +1,63 @@
+{% assign item = section.settings.product %}
+{% if item != blank %}
+  {% assign variant = item.selected_or_first_available_variant %}
+  <section class="lh-feature" data-lh-feature data-handle="{{ item.handle }}">
+    <div class="lh-gallery">
+      <div class="lh-gallery-main">
+        {{ item.featured_image | image_url: width: 1200 | image_tag: loading: 'lazy', class: 'lh-main-image' }}
+        <button type="button" data-lh-prev aria-label="Previous image">‹</button>
+        <button type="button" data-lh-next aria-label="Next image">›</button>
+      </div>
+      <div class="lh-thumbs">
+        {% for image in item.images %}
+          <button type="button" data-lh-image="{{ image | image_url: width: 1200 }}" aria-label="Image {{ forloop.index }}">
+            {{ image | image_url: width: 160 | image_tag: loading: 'lazy' }}
+          </button>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="lh-feature-info">
+      <div class="lh-feature-meta">
+        <span>{{ item.metafields.custom.badge.value | escape }}</span>
+        {% if item.metafields.custom.rating.value != blank %}
+          <small>★ {{ item.metafields.custom.rating.value.rating }} ({{ item.metafields.custom.review_count.value }}+ Reviews)</small>
+        {% endif %}
+      </div>
+      <h2>{{ item.title | escape }}</h2>
+      <div class="lh-price" data-lh-price>{{ variant.price | money }}</div>
+      <small>MRP inclusive of all taxes</small>
+      {% if item.metafields.custom.highlight_title.value != blank %}
+        <div class="lh-highlight"><strong>✓ {{ item.metafields.custom.highlight_title.value | escape }}</strong><small>{{ item.metafields.custom.highlight_description.value | escape }}</small></div>
+      {% endif %}
+      <div data-lh-picker></div>
+      <div class="lh-feature-actions">
+        <input type="number" min="1" value="1" data-lh-quantity aria-label="Quantity">
+        <button type="button" class="lh-commerce-button" data-lh-add>ADD TO CART →</button>
+      </div>
+      <button type="button" class="lh-buy" data-lh-buy>BUY IT NOW</button>
+      <p data-lh-error role="alert"></p>
+      <div class="lh-offers">
+        {% for offer in item.metafields.custom.offers.value %}
+          <button type="button" class="lh-offer" data-lh-discount="{{ offer.discount_percentage.value }}" data-lh-code="{{ offer.coupon_code.value | escape }}">
+            <strong>Get it for <span data-lh-offer-price></span></strong>
+            <small>{{ offer.offer_description.value | escape }} · Copy {{ offer.coupon_code.value | escape }}</small>
+          </button>
+        {% endfor %}
+      </div>
+      <script type="application/json" data-lh-savings>
+        {
+          {% for v in item.variants %}
+            "{{ v.id }}": {% if v.compare_at_price > v.price %}{{ v.compare_at_price | minus: v.price | times: 100.0 | divided_by: v.compare_at_price | round }}{% else %}0{% endif %}{% unless forloop.last %},{% endunless %}
+          {% endfor %}
+        }
+      </script>
+    </div>
+  </section>
+{% endif %}
+{% schema %}
+{
+  "name": "Loomhaus featured product",
+  "settings": [{ "type": "product", "id": "product", "label": "Featured product" }],
+  "presets": [{ "name": "Loomhaus featured product" }]
+}
+{% endschema %}
