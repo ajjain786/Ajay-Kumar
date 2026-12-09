@@ -29,8 +29,8 @@
         "stat_FncrLp": {
           "type": "stat",
           "settings": {
-            "value": "4.8★",
-            "label": "2,000+ reviews"
+            "value": "30 days",
+            "label": "free returns"
           }
         }
       },
@@ -50,9 +50,101 @@
         "product": "classic-varsity-top",
         "card_text": "Bestseller this week"
       }
+    },
+    "loomhaus_marquee_YBRgt7": {
+      "type": "loomhaus-marquee",
+      "name": "Marquee",
+      "settings": {
+        "items": "Organic cotton|Made to last|Sizes XS to L|Free returns|Ethically made"
+      }
+    },
+    "loomhaus_product_grid_8mHMA3": {
+      "type": "loomhaus-product-grid",
+      "blocks": {
+        "tile_MptCTG": {
+          "type": "tile",
+          "settings": {
+            "product": "dark-winter-jacket",
+            "x": 50,
+            "y": 40
+          }
+        },
+        "tile_xwrQq6": {
+          "type": "tile",
+          "settings": {
+            "product": "ocean-blue-shirt",
+            "x": 50,
+            "y": 40
+          }
+        },
+        "tile_PgcjQG": {
+          "type": "tile",
+          "settings": {
+            "product": "classic-leather-jacket",
+            "x": 50,
+            "y": 40
+          }
+        },
+        "tile_Pw8ncz": {
+          "type": "tile",
+          "settings": {
+            "product": "floral-white-top",
+            "x": 50,
+            "y": 40
+          }
+        },
+        "tile_bweqUQ": {
+          "type": "tile",
+          "settings": {
+            "product": "classic-varsity-top",
+            "x": 50,
+            "y": 40
+          }
+        },
+        "tile_LNcQ4A": {
+          "type": "tile",
+          "settings": {
+            "product": "blue-silk-tuxedo",
+            "x": 50,
+            "y": 40
+          }
+        }
+      },
+      "block_order": [
+        "tile_MptCTG",
+        "tile_xwrQq6",
+        "tile_PgcjQG",
+        "tile_Pw8ncz",
+        "tile_bweqUQ",
+        "tile_LNcQ4A"
+      ],
+      "name": "Product grid",
+      "settings": {
+        "eyebrow": "SHOP THE LOOK",
+        "heading": "Loomhaus in the wild",
+        "note": "Tap the + on any look to shop it."
+      }
+    },
+    "loomhaus_featured_product_xirQYP": {
+      "type": "loomhaus-featured-product",
+      "name": "Loomhaus featured product",
+      "settings": {
+        "product": "classic-varsity-top"
+      }
+    },
+    "loomhaus_cart_drawer_HWRFn8": {
+      "type": "loomhaus-cart-drawer",
+      "name": "Loomhaus cart and quick view",
+      "settings": {
+        "jacket": "black-leather-bag"
+      }
     }
   },
   "order": [
-    "loomhaus_hero_8zD3Ka"
+    "loomhaus_hero_8zD3Ka",
+    "loomhaus_marquee_YBRgt7",
+    "loomhaus_product_grid_8mHMA3",
+    "loomhaus_featured_product_xirQYP",
+    "loomhaus_cart_drawer_HWRFn8"
   ]
 }
