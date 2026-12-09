@@ -1,75 +1,150 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
-    "image_banner": {
-      "type": "image-banner",
+    "loomhaus_hero_8zD3Ka": {
+      "type": "loomhaus-hero",
       "blocks": {
-        "heading": {
-          "type": "heading",
+        "stat_EMRhTK": {
+          "type": "stat",
           "settings": {
-            "heading": "Browse our latest products",
-            "heading_size": "h0"
+            "value": "4.8★",
+            "label": "2,000+ reviews"
           }
         },
-        "button": {
-          "type": "buttons",
+        "stat_4bX4pw": {
+          "type": "stat",
           "settings": {
-            "button_label_1": "Shop all",
-            "button_link_1": "shopify://collections/all",
-            "button_style_secondary_1": true,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
+            "value": "100%",
+            "label": "organic cotton"
+          }
+        },
+        "stat_FncrLp": {
+          "type": "stat",
+          "settings": {
+            "value": "30 days",
+            "label": "free returns"
           }
         }
       },
       "block_order": [
-        "heading",
-        "button"
+        "stat_EMRhTK",
+        "stat_4bX4pw",
+        "stat_FncrLp"
       ],
+      "name": "Hero",
       "settings": {
-        "image_overlay_opacity": 40,
-        "image_height": "large",
-        "desktop_content_position": "bottom-center",
-        "show_text_box": false,
-        "image_behavior": "none",
-        "desktop_content_alignment": "center",
-        "color_scheme": "scheme-3",
-        "mobile_content_alignment": "center",
-        "stack_images_on_mobile": false,
-        "show_text_below": false
+        "badge": "NEW SEASON · AUTUMN / WINTER",
+        "heading": "The Winter\nEdit",
+        "description": "<p>Warm layers, honest fabrics and fits that work every day. Discover the pieces our community wears on repeat this season.</p>",
+        "button": "SHOP NOW",
+        "link": "",
+        "image": "shopify://shop_images/Hero_lifestyle_photo.png",
+        "product": "classic-varsity-top",
+        "card_text": "Bestseller this week"
       }
     },
-    "featured_collection": {
-      "type": "featured-collection",
+    "loomhaus_marquee_YBRgt7": {
+      "type": "loomhaus-marquee",
+      "name": "Marquee",
       "settings": {
-        "title": "Featured products",
-        "heading_size": "h2",
-        "description": "",
-        "show_description": false,
-        "description_style": "body",
-        "collection": "all",
-        "products_to_show": 8,
-        "columns_desktop": 4,
-        "color_scheme": "scheme-1",
-        "full_width": false,
-        "show_view_all": true,
-        "view_all_style": "solid",
-        "enable_desktop_slider": false,
-        "swipe_on_mobile": false,
-        "image_ratio": "adapt",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "quick_add": "none",
-        "columns_mobile": "2",
-        "padding_top": 44,
-        "padding_bottom": 36
+        "items": "Organic cotton|Made to last|Sizes XS to L|Free returns|Ethically made"
+      }
+    },
+    "loomhaus_product_grid_8mHMA3": {
+      "type": "loomhaus-product-grid",
+      "blocks": {
+        "tile_MptCTG": {
+          "type": "tile",
+          "settings": {
+            "product": "dark-winter-jacket",
+            "x": 50,
+            "y": 40
+          }
+        },
+        "tile_xwrQq6": {
+          "type": "tile",
+          "settings": {
+            "product": "ocean-blue-shirt",
+            "x": 50,
+            "y": 40
+          }
+        },
+        "tile_PgcjQG": {
+          "type": "tile",
+          "settings": {
+            "product": "classic-leather-jacket",
+            "x": 50,
+            "y": 40
+          }
+        },
+        "tile_Pw8ncz": {
+          "type": "tile",
+          "settings": {
+            "product": "floral-white-top",
+            "x": 50,
+            "y": 40
+          }
+        },
+        "tile_bweqUQ": {
+          "type": "tile",
+          "settings": {
+            "product": "classic-varsity-top",
+            "x": 50,
+            "y": 40
+          }
+        },
+        "tile_LNcQ4A": {
+          "type": "tile",
+          "settings": {
+            "product": "blue-silk-tuxedo",
+            "x": 50,
+            "y": 40
+          }
+        }
+      },
+      "block_order": [
+        "tile_MptCTG",
+        "tile_xwrQq6",
+        "tile_PgcjQG",
+        "tile_Pw8ncz",
+        "tile_bweqUQ",
+        "tile_LNcQ4A"
+      ],
+      "name": "Product grid",
+      "settings": {
+        "eyebrow": "SHOP THE LOOK",
+        "heading": "Loomhaus in the wild",
+        "note": "Tap the + on any look to shop it."
+      }
+    },
+    "loomhaus_featured_product_xirQYP": {
+      "type": "loomhaus-featured-product",
+      "name": "Loomhaus featured product",
+      "settings": {
+        "product": "classic-varsity-top"
+      }
+    },
+    "loomhaus_cart_drawer_HWRFn8": {
+      "type": "loomhaus-cart-drawer",
+      "name": "Loomhaus cart and quick view",
+      "settings": {
+        "jacket": "black-leather-bag"
       }
     }
   },
   "order": [
-    "image_banner",
-    "featured_collection"
+    "loomhaus_hero_8zD3Ka",
+    "loomhaus_marquee_YBRgt7",
+    "loomhaus_product_grid_8mHMA3",
+    "loomhaus_featured_product_xirQYP",
+    "loomhaus_cart_drawer_HWRFn8"
   ]
 }
