@@ -291,3 +291,24 @@
     .then(render)
     .catch(() => {});
 })();
+
+document.addEventListener('click', (event) => {
+  const button = event.target.closest('[data-lh-quantity-minus], [data-lh-quantity-plus]');
+
+  if (!button) return;
+
+  const quantityWrapper = button.closest('.lh-quantity');
+  const input = quantityWrapper.querySelector('[data-lh-quantity]');
+
+  let quantity = Number(input.value) || 1;
+
+  if (button.hasAttribute('data-lh-quantity-plus')) {
+    quantity += 1;
+  } else {
+    quantity = Math.max(1, quantity - 1);
+  }
+
+  input.value = String(quantity).padStart(2, '0');
+
+  input.dispatchEvent(new Event('change', { bubbles: true }));
+});

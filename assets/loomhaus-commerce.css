@@ -397,3 +397,227 @@ body:has(.lh-quick-dialog[open], .lh-cart-dialog[open]) {
     margin: 48px auto;
   }
 }
+
+/* ========================================
+   Featured product - Purchase controls
+======================================== */
+
+.lh-feature .lh-feature-actions {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+/* Quantity selector */
+
+.lh-feature .lh-quantity {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 0 0 135px;
+  height: 50px;
+  padding: 6px;
+  border: 1px solid #272822;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+.lh-feature .lh-quantity-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: #e1ded2;
+  color: #272822;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.lh-feature .lh-quantity-button:hover {
+  background: #d2cfc2;
+}
+
+.lh-feature .lh-quantity .lh-quantity-input {
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+  height: 32px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  text-align: center;
+  font-size: 15px;
+  color: #272822;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.lh-quantity-input::-webkit-inner-spin-button,
+.lh-quantity-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Add to cart */
+
+.lh-feature .lh-feature-actions .lh-commerce-button {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  height: 50px;
+  margin: 0;
+  padding: 0 16px;
+  border-radius: 6px;
+  background: #272822;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+/* Buy it now */
+
+.lh-feature .lh-buy {
+  display: block;
+  width: 100%;
+  height: 50px;
+  margin-top: 12px;
+  padding: 0 16px;
+  border: 1px solid #272822;
+  border-radius: 6px;
+  background: transparent;
+  color: #272822;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.lh-feature .lh-buy:hover {
+  background: #e1ded2;
+}
+
+/* ========================================
+   Featured product - Offer cards
+======================================== */
+
+.lh-feature .lh-offers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.lh-feature .lh-offer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 62px;
+  padding: 12px 14px;
+  border: 1px dashed #7c806c;
+  border-radius: 8px;
+  background: #e1ded2;
+  color: #272822;
+  box-sizing: border-box;
+}
+
+.lh-offer-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 24px;
+}
+
+.lh-offer-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.lh-feature .lh-offer-content strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.lh-feature .lh-offer-content small {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #68685e;
+  letter-spacing: normal;
+}
+
+.lh-offer-copy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #272822;
+  cursor: pointer;
+}
+
+.lh-offer-copy:hover {
+  opacity: 0.65;
+}
+
+/* Mobile adjustments */
+
+@media screen and (max-width: 749px) {
+  .lh-feature .lh-feature-actions {
+    gap: 10px;
+  }
+
+  .lh-feature .lh-quantity {
+    flex-basis: 112px;
+  }
+
+  .lh-feature .lh-quantity-button {
+    flex-basis: 26px;
+    width: 26px;
+  }
+
+  .lh-feature .lh-offers {
+    gap: 8px;
+  }
+
+  .lh-feature .lh-offer {
+    padding: 10px 8px;
+    gap: 6px;
+  }
+
+  .lh-feature .lh-offer-content strong {
+    font-size: 12px;
+  }
+
+  .lh-feature .lh-offer-content small {
+    font-size: 10px;
+  }
+
+  .lh-offer-icon {
+    flex-basis: 18px;
+  }
+
+  .lh-offer-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+}
