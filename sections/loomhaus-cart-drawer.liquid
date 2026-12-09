@@ -1,0 +1,31 @@
+<div
+  data-lh-commerce
+  data-root='{{ routes.root_url }}'
+  data-currency='{{ cart.currency.iso_code | default: shop.currency }}'
+  data-jacket='{{ section.settings.jacket.handle | default: 'dark-winter-jacket' }}'
+>
+  <dialog class='lh-quick-dialog' data-lh-quick-dialog aria-label='Product quick view'>
+    <button type='button' class='lh-close' data-lh-close aria-label='Close'>×</button>
+    <div data-lh-quick-content></div>
+  </dialog>
+  <dialog class='lh-cart-dialog' data-lh-cart-dialog aria-labelledby='lh-cart-title'>
+    <header class='lh-cart-head'>
+      <h2 id='lh-cart-title'>Your cart (<span data-lh-drawer-count>0</span>)</h2>
+      <button type='button' data-lh-close aria-label='Close'>×</button>
+    </header>
+    <div class='lh-cart-items' data-lh-items></div>
+    <p data-lh-cart-error role='alert'></p>
+    <footer class='lh-cart-bottom'>
+      <div><strong>Subtotal</strong><strong data-lh-subtotal></strong></div>
+      <p>Taxes included. Shipping calculated at checkout.</p>
+      <a class='lh-commerce-button' href='{{ routes.root_url }}checkout'>CHECKOUT →</a>
+    </footer>
+  </dialog>
+</div>
+{% schema %}
+{
+  "name": "cart and quick view",
+  "settings": [{ "type": "product", "id": "jacket", "label": "Automatically added jacket" }],
+  "presets": [{ "name": "Loomhaus cart and quick view" }]
+}
+{% endschema %}

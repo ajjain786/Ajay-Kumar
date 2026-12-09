@@ -1,0 +1,62 @@
+/* Final responsive layer: loaded after the existing interaction styles. */
+.lh-cart-quantity { display: inline-flex; align-items: center; justify-content: space-between; width: 71px; height: 29px; border: 1px solid #d4d4d4; border-radius: 5px; }
+.lh-cart-quantity button { width: 24px; }
+.lh-cart-line > strong { white-space: nowrap; }
+.lh-cart-line > div > strong { font-weight: 600; }
+.lh-cart-items { min-height: 0; }
+.lh-cart-bottom, .lh-cart-head { flex-shrink: 0; }
+[data-lh-picker] .lh-size-pill { position: relative; }
+.lh-size-ribbon { position: absolute; top: -9px; left: 50%; transform: translateX(-50%); white-space: nowrap; background: #7c806c; color: white; font-size: 10px; line-height: 1.2; padding: 2px 4px; border-radius: 2px; }
+.lh-feature .lh-size-field .lh-option-row { margin-top: 15px; }
+.lh-tile-label span + span { margin-left: 4px; }
+@media (max-width: 749px) {
+  .lh-announcement-extra, .lh-header-actions .lh-pill, .lh-tagline, .lh-floating, .lh-grid-heading p { display: none; }
+  .lh-announcement { padding: 5px 10px; font-size: 11px; }
+  .lh-wrap, .lh-hero.lh-wrap, .lh-feature { width: calc(100% - 36px); }
+  .lh-header { min-height: 58px; }
+  .lh-hero.lh-wrap { padding: 30px 0 48px; gap: 20px; }
+  .lh-hero h1 { font-size: 48px; line-height: 1.02; margin: 18px 0; }
+  .lh-copy { font-size: 15px; line-height: 1.5; margin-bottom: 16px; }
+  .lh-hero .lh-pill { width: 100%; box-sizing: border-box; }
+  .lh-stats { justify-content: space-between; gap: 8px; margin-top: 18px; }
+  .lh-stats strong { font-size: 25px; }
+  .lh-stats small { font-size: 11px; }
+  .lh-hero-media { width: 84%; max-width: 340px; }
+  .lh-hero-media > img, .lh-hero-media > svg { height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
+  .lh-grid-section { padding: 48px 0 42px; }
+  .lh-grid-heading h2 { font-size: 30px; }
+  .lh-grid { gap: 12px; }
+  .lh-tile { border-radius: 12px; }
+  .lh-tile-label { border-radius: 8px; max-width: calc(100% - 12px); line-height: 1.2; font-size: 10px; }
+  .lh-tile-label span { display: block; }
+  .lh-tile-label span + span { margin-left: 0; }
+  .lh-feature { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 36px 0 48px; margin: 0 auto; }
+  .lh-gallery-main button { display: none; }
+  .lh-thumbs { gap: 6px; margin-top: 12px; align-items: center; }
+  .lh-thumbs button { flex: 0 0 8px; width: 8px; height: 8px; border: 0; border-radius: 10px; background: #d4d1c7; }
+  .lh-thumbs button[aria-pressed='true'] { flex-basis: 18px; background: #272822; }
+  .lh-thumbs img { display: none; }
+  .lh-feature h2 { font-size: 30px; margin: 16px 0; }
+  .lh-feature .lh-option-row { gap: 8px; }
+  .lh-feature [data-lh-picker] button.lh-size-pill { flex: 1 1 0; width: auto; padding: 0 4px; }
+  .lh-feature .lh-offers { grid-template-columns: 1fr; gap: 12px; }
+  .lh-feature .lh-offer { padding: 12px 14px; }
+  .lh-feature .lh-offer-content strong { font-size: 14px; }
+  .lh-feature .lh-offer-content small { font-size: 11px; }
+  .lh-footer { padding: 36px 0; }
+  .lh-footer-inner { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .lh-quick-dialog { inset: auto 0 0; width: 100%; max-width: none; max-height: 95dvh; margin: 0; padding: 32px 20px 24px; border-radius: 20px 20px 0 0; overflow-y: auto; }
+  .lh-quick-dialog::before { content: ''; position: absolute; top: 12px; left: calc(50% - 20px); width: 40px; height: 4px; border-radius: 4px; background: #d0cec8; }
+  .lh-quick-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .lh-quick-grid > img { display: block; width: 100%; height: 240px; object-fit: cover; }
+  .lh-quick-dialog .lh-close { top: 288px; right: 20px; z-index: 1; }
+  .lh-quick-grid h2 { font-size: 22px; }
+  .lh-quick-grid [data-lh-picker] { gap: 12px; margin: 12px 0; }
+  .lh-quick-grid [data-lh-picker] fieldset { margin: 0; }
+  .lh-quick-grid [data-lh-picker] .lh-option-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .lh-cart-dialog { inset: 0; width: 100%; height: 100dvh; max-height: none; border-radius: 0; }
+  .lh-cart-head { padding: 22px 24px; }
+  .lh-cart-bottom { padding: 18px 24px max(24px, env(safe-area-inset-bottom)); }
+  .lh-cart-line { gap: 14px; grid-template-columns: 80px minmax(0,1fr) auto; }
+  .lh-line-actions { gap: 8px; flex-wrap: wrap; }
+}
