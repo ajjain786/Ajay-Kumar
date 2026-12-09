@@ -76,7 +76,7 @@
         ${line.image ? `<img src="${escape(line.image)}" alt="${escape(line.product_title)}">` : ''}
         <div>${automatic(line) ? '<small class="lh-auto">AUTO-ADDED</small>' : ''}
           <strong>${escape(line.product_title)}</strong><small>${escape(line.variant_title)}</small>
-          <div class="lh-line-actions"><button data-key="${escape(line.key)}" data-qty="${line.quantity - 1}" ${automatic(line) ? 'disabled' : ''} aria-label="Decrease">−</button><span>${line.quantity}</span><button data-key="${escape(line.key)}" data-qty="${line.quantity + 1}" ${automatic(line) ? 'disabled' : ''} aria-label="Increase">+</button><button data-key="${escape(line.key)}" data-qty="0" ${automatic(line) ? 'disabled' : ''}>Remove</button></div>
+          <div class="lh-line-actions"><div class="lh-cart-quantity"><button data-key="${escape(line.key)}" data-qty="${line.quantity - 1}" ${automatic(line) ? 'disabled' : ''} aria-label="Decrease">−</button><span>${line.quantity}</span><button data-key="${escape(line.key)}" data-qty="${line.quantity + 1}" ${automatic(line) ? 'disabled' : ''} aria-label="Increase">+</button></div><button data-key="${escape(line.key)}" data-qty="0" ${automatic(line) ? 'disabled' : ''}>Remove</button></div>
         </div><strong>${money(line.final_line_price)}</strong>
       </article>`
         )
@@ -129,6 +129,7 @@
       p.options.forEach((o, i) => {
         if (/^size$/i.test(o.name || o)) selected[i] = '';
       });
+    const ribbons = JSON.parse(container.querySelector('[data-lh-ribbons]')?.textContent || '{}');
     const savings = JSON.parse(container.querySelector('[data-lh-savings]')?.textContent || '{}');
     function update() {
       const v = p.variants.find((v) => v.options.every((o, i) => o === selected[i]));
@@ -146,7 +147,14 @@
               (v) =>
                 v.available &&
                 v.options[i] === value &&
-                v.options.every((opt, j) => j === i || !selected[j] || selected[j] === opt)
+                v.options.every(
+                  (opt, j) =>
+                    j === i ||
+                    (/^colou?r$/i.test(name) &&
+                      /^size$/i.test(p.options[j].name || p.options[j])) ||
+                    !selected[j] ||
+                    selected[j] === opt
+                )
             );
           if (isQuick && /^size$/i.test(name))
             return `<label>${escape(name)}<select data-option="${i}"><option value="">Choose your size</option>${values.map((value) => `<option ${selected[i] === value ? 'selected' : ''} ${available(value) ? '' : 'disabled'}>${escape(value)}</option>`).join('')}</select></label>`;
@@ -189,6 +197,7 @@
           }
 
           ${!isColor || isQuick ? escape(value) : ''}
+          ${!isColor && !isQuick && ribbons[value] ? `<span class="lh-size-ribbon">${escape(ribbons[value])}</span>` : ''}
         </button>
       `
         )
@@ -226,7 +235,21 @@
     picker.addEventListener('click', (e) => {
       const b = e.target.closest('button[data-option]');
       if (b) {
-        selected[Number(b.dataset.option)] = b.dataset.value;
+        const optionIndex = Number(b.dataset.option);
+        selected[optionIndex] = b.dataset.value;
+        if (/^colou?r$/i.test(p.options[optionIndex].name || p.options[optionIndex])) {
+          const sizeIndex = p.options.findIndex((o) => /^size$/i.test(o.name || o));
+          if (
+            sizeIndex >= 0 &&
+            selected[sizeIndex] &&
+            !p.variants.some((v) => v.available && v.options.every((o, i) => o === selected[i]))
+          ) {
+            const fallback = p.variants.find(
+              (v) => v.available && v.options[optionIndex] === b.dataset.value
+            );
+            selected[sizeIndex] = isQuick ? '' : fallback?.options[sizeIndex] || '';
+          }
+        }
         update();
       }
     });
